@@ -1,17 +1,8 @@
-using UnityEngine;
-
-public class HealthPickup : MonoBehaviour
+public class HealthPickup : Interactable
 {
-    [SerializeField] private float healAmount = 25f;
-
-    private void OnTriggerEnter(Collider other)
+    protected override void Apply(PlayerController player)
     {
-        PlayerController player = other.GetComponent<PlayerController>();
-
-        if (player != null && player.IsAlive)
-        {
-            player.ModifyHealth(healAmount);
-            Destroy(gameObject);
-        }
+        base.Apply(player);
+        player.ModifyHealth(amount);
     }
 }

@@ -5451,7 +5451,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ab82e2f3a1e9d848bc0ab4f2f829d10, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrapHazard
-  damageAmount: 20
+  amount: 20
+  destroyOnUse: 0
 --- !u!1 &857518403
 GameObject:
   m_ObjectHideFlags: 0
@@ -6978,7 +6979,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf725e8b7ed2fc5418564c5474d51101, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthPickup
-  healAmount: 25
+  amount: 25
+  destroyOnUse: 1
 --- !u!65 &1188408974
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -7789,7 +7791,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ab82e2f3a1e9d848bc0ab4f2f829d10, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrapHazard
-  damageAmount: 20
+  amount: 20
+  destroyOnUse: 0
 --- !u!1001 &1398444518
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -8650,7 +8653,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 1ab82e2f3a1e9d848bc0ab4f2f829d10, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TrapHazard
-  damageAmount: 20
+  amount: 20
+  destroyOnUse: 0
 --- !u!1001 &1566281517
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -9876,7 +9880,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf725e8b7ed2fc5418564c5474d51101, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthPickup
-  healAmount: 25
+  amount: 25
+  destroyOnUse: 1
 --- !u!1001 &1748648808
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -11772,7 +11777,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf725e8b7ed2fc5418564c5474d51101, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthPickup
-  healAmount: 25
+  amount: 25
+  destroyOnUse: 1
 --- !u!1001 &2049431837
 PrefabInstance:
   m_ObjectHideFlags: 0

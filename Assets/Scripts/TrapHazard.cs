@@ -1,16 +1,8 @@
-using UnityEngine;
-
-public class TrapHazard : MonoBehaviour
+public class TrapHazard : Interactable
 {
-    [SerializeField] private float damageAmount = 20f;
-
-    private void OnCollisionEnter(Collision collision)
+    protected override void Apply(PlayerController player)
     {
-        PlayerController player = collision.gameObject.GetComponent<PlayerController>();
-
-        if (player != null)
-        {
-            player.ModifyHealth(-damageAmount);
-        }
+        base.Apply(player);
+        player.ModifyHealth(-amount);
     }
 }
