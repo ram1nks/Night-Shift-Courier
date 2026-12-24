@@ -5,13 +5,18 @@ public class PlayerController : MonoBehaviour, IResettable
 {
     [SerializeField] private float rotationSpeed = 120f;
     [SerializeField] private Animator animator;
+    [SerializeField] private float roadHalfWidth = 2.47f;
+    [SerializeField] private float roadStartZ = -4.15f;
+    [SerializeField] private float roadEndZ = 139.15f;
 
     private CharacterStats stats;
     private float currentHealth;
     private bool hasDelivered;
+    private bool isShiftOver;
     private Rigidbody body;
     private Vector3 startPosition;
     private Quaternion startRotation;
+    private float invulnerableUntil;
 
     public float Health
     {
@@ -20,6 +25,9 @@ public class PlayerController : MonoBehaviour, IResettable
     }
 
     public bool IsAlive => currentHealth > 0;
+    public bool IsInvulnerable => isShiftOver || Time.time < invulnerableUntil;
+    public bool HasDelivered => hasDelivered;
+    public float MaxHealth => stats.MaxHealth;
 
     private void Start()
     {
@@ -34,7 +42,7 @@ public class PlayerController : MonoBehaviour, IResettable
 
     private void Update()
     {
-        if (!IsAlive || hasDelivered)
+        if (!IsAlive || hasDelivered || isShiftOver)
         {
             return;
         }
@@ -60,13 +68,21 @@ public class PlayerController : MonoBehaviour, IResettable
 
         transform.Rotate(Vector3.up * turnInput * rotationSpeed * Time.deltaTime);
         transform.Translate(Vector3.forward * forwardInput * stats.MoveSpeed * Time.deltaTime);
+        transform.position = ClampToRoad(transform.position);
 
         animator.SetBool("IsMoving", forwardInput != 0f);
     }
 
+    private Vector3 ClampToRoad(Vector3 position)
+    {
+        position.x = Mathf.Clamp(position.x, -roadHalfWidth, roadHalfWidth);
+        position.z = Mathf.Clamp(position.z, roadStartZ, roadEndZ);
+        return position;
+    }
+
     public void ModifyHealth(float amount)
     {
-        if (!IsAlive)
+        if (!IsAlive || isShiftOver)
         {
             return;
         }
@@ -83,6 +99,15 @@ public class PlayerController : MonoBehaviour, IResettable
         }
     }
 
+    public void Stagger(float pushDistance, float invulnerableTime)
+    {
+        invulnerableUntil = Time.time + invulnerableTime;
+
+        Vector3 pushedPosition = ClampToRoad(transform.position + Vector3.back * pushDistance);
+        body.position = pushedPosition;
+        transform.position = pushedPosition;
+    }
+
     public void CompleteDelivery()
     {
         hasDelivered = true;
@@ -93,10 +118,22 @@ public class PlayerController : MonoBehaviour, IResettable
         }
     }
 
+    public void StopShift()
+    {
+        isShiftOver = true;
+
+        if (animator != null && animator.enabled)
+        {
+            animator.SetBool("IsMoving", false);
+        }
+    }
+
     public void ResetState()
     {
+        isShiftOver = false;
         Health = stats.MaxHealth;
         hasDelivered = false;
+        invulnerableUntil = 0f;
 
         body.linearVelocity = Vector3.zero;
         body.angularVelocity = Vector3.zero;
