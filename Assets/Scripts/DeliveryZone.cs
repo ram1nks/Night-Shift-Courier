@@ -13,4 +13,9 @@ public class DeliveryZone : Interactable
             player.CompleteDelivery();
         }
     }
+
+    public override void ResetState()
+    {
+        isDelivered = false;
+    }
 }

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerController : MonoBehaviour
+public class PlayerController : MonoBehaviour, IResettable
 {
     [SerializeField] private float rotationSpeed = 120f;
     [SerializeField] private Animator animator;
@@ -9,6 +9,9 @@ public class PlayerController : MonoBehaviour
     private CharacterStats stats;
     private float currentHealth;
     private bool hasDelivered;
+    private Rigidbody body;
+    private Vector3 startPosition;
+    private Quaternion startRotation;
 
     public float Health
     {
@@ -22,6 +25,9 @@ public class PlayerController : MonoBehaviour
     {
         stats = new CharacterStats("Night Courier", 6f, 100f);
         Health = stats.MaxHealth;
+        body = GetComponent<Rigidbody>();
+        startPosition = transform.position;
+        startRotation = transform.rotation;
 
         Debug.Log($"{stats.CharacterName} starts the shift with {Health}/{stats.MaxHealth} health.");
     }
@@ -83,6 +89,25 @@ public class PlayerController : MonoBehaviour
 
         if (animator != null)
         {
+            animator.SetBool("IsMoving", false);
+        }
+    }
+
+    public void ResetState()
+    {
+        Health = stats.MaxHealth;
+        hasDelivered = false;
+
+        body.linearVelocity = Vector3.zero;
+        body.angularVelocity = Vector3.zero;
+        body.position = startPosition;
+        body.rotation = startRotation;
+        transform.SetPositionAndRotation(startPosition, startRotation);
+
+        if (animator != null)
+        {
+            animator.enabled = true;
+            animator.Rebind();
             animator.SetBool("IsMoving", false);
         }
     }

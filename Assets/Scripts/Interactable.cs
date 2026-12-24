@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public abstract class Interactable : MonoBehaviour
+public abstract class Interactable : MonoBehaviour, IResettable
 {
     [SerializeField] protected float amount;
     [SerializeField] protected bool destroyOnUse;
@@ -26,10 +26,14 @@ public abstract class Interactable : MonoBehaviour
 
             if (destroyOnUse)
             {
-                Destroy(gameObject);
+                gameObject.SetActive(false);
             }
         }
     }
 
     protected abstract void Apply(PlayerController player);
+
+    public virtual void ResetState()
+    {
+    }
 }

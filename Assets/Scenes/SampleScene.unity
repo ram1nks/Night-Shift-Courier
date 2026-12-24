@@ -1555,6 +1555,59 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 63, y: 6, z: 2}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!1 &239495216
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 239495218}
+  - component: {fileID: 239495217}
+  m_Layer: 0
+  m_Name: GameManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &239495217
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 239495216}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a8b4c059f0d50354eaecda643d2af44f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::GameManager
+  player: {fileID: 1117830586}
+  interactables:
+  - {fileID: 857518404}
+  - {fileID: 1554140288}
+  - {fileID: 1392912689}
+  - {fileID: 855652315}
+  - {fileID: 1747994218}
+  - {fileID: 1188408973}
+  - {fileID: 2029874698}
+--- !u!4 &239495218
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 239495216}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &285011054
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5483,6 +5536,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b59b191bcf0f95469cdf282e0b87bba, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeliveryZone
+  amount: 0
+  destroyOnUse: 0
   isDelivered: 0
 --- !u!65 &857518405
 BoxCollider:
@@ -12249,3 +12304,4 @@ SceneRoots:
   - {fileID: 1971984183}
   - {fileID: 1471837776}
   - {fileID: 857518406}
+  - {fileID: 239495218}

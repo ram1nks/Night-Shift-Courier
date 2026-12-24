@@ -4,4 +4,9 @@ public class HealthPickup : Interactable
     {
         player.ModifyHealth(amount);
     }
+
+    public override void ResetState()
+    {
+        gameObject.SetActive(true);
+    }
 }
