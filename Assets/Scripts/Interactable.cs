@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Interactable : MonoBehaviour
+public abstract class Interactable : MonoBehaviour
 {
     [SerializeField] protected float amount;
     [SerializeField] protected bool destroyOnUse;
@@ -21,6 +21,7 @@ public class Interactable : MonoBehaviour
 
         if (player != null && player.IsAlive)
         {
+            Debug.Log($"{gameObject.name} interacted with the player.");
             Apply(player);
 
             if (destroyOnUse)
@@ -30,8 +31,5 @@ public class Interactable : MonoBehaviour
         }
     }
 
-    protected virtual void Apply(PlayerController player)
-    {
-        Debug.Log($"{gameObject.name} interacted with the player.");
-    }
+    protected abstract void Apply(PlayerController player);
 }

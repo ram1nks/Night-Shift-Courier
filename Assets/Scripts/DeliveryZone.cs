@@ -1,14 +1,12 @@
 using UnityEngine;
 
-public class DeliveryZone : MonoBehaviour
+public class DeliveryZone : Interactable
 {
     [SerializeField] private bool isDelivered;
 
-    private void OnTriggerEnter(Collider other)
+    protected override void Apply(PlayerController player)
     {
-        PlayerController player = other.GetComponent<PlayerController>();
-
-        if (player != null && player.IsAlive && !isDelivered)
+        if (!isDelivered)
         {
             isDelivered = true;
             Debug.Log("Delivery Complete! Night shift finished!");
